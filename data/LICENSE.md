@@ -1,0 +1,2 @@
+The derived CSV is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Source: Souryabrata Mohapatra (2023), “ICRISAT District-Level Data: Heterogeneous Climate Effect on Crop Yield and Associated Risks to Water Security in India,” Mendeley Data V1, DOI [10.17632/ywp3y5j9vv.1](https://doi.org/10.17632/ywp3y5j9vv.1). See SOURCE.txt for details on extraction, aggregate weather fields, attribution and caveats. This license notice pertains to the dataset; it does not change the status of the prototype code.

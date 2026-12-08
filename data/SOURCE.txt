@@ -1,0 +1,26 @@
+India district-year rice yield and weather | Historical benchmark
+
+Coverage
+- 11,944 district-year rows; 539 district codes across 20 states; 1990–2015.
+- The original workbook has 12,803 rows and 560 district codes. This extract keeps rows with positive recorded rice area and yield. It selects and renames columns, sorts rows and leaves source values unchanged. No join, imputation or artificial data.
+- The panel is unbalanced. Districts use historical, unapportioned source boundaries. The unique row key is state_code + district_code + year, not district_name.
+- 139 rows are missing the weather block. Blanks mean missing, not zero. Review apparent outliers and yield/area/production disagreements separately before establishing quality rules. For example, 102 rows have a difference greater than 50 kg/ha between reported yield and the ratio calculated from reported production and area. The original yield is retained; this check is not a reason by itself to conclude a record was corrupted.
+
+Columns
+- district_code, state_code, district_name, state_name, year: original identifiers, names and year.
+- rice_yield_kg_ha: reported rice yield in kilograms per hectare; prediction target.
+- rice_area_1000_ha and rice_production_1000_tonnes: reported crop area and production in thousands of hectares and tonnes. Use for audit only in the initial benchmark; same-year production and area can reveal the target.
+- jun_sep_mean_monthly_tmax_c and jun_sep_mean_monthly_tmin_c: June–September mean of the original monthly maximum and minimum temperature series, respectively, in degrees Celsius.
+- jun_sep_mean_monthly_precip_mm and jun_sep_mean_monthly_actual_et_mm: June–September means of the source monthly precipitation and actual evapotranspiration series, respectively, in millimetres. They are not four-month totals. All four seasonal fields were checked against the source monthly means.
+
+Benchmark
+- Suggested chronological split: 1990–2010 train (9,396), 2011–2012 validation (1,024), 2013–2015 test (1,524). Fit all preprocessing only on the training years. Keep validation and test labels unchanged when simulating input degradation.
+- June–September actual weather is only suitable for a historical replay with a prediction cutoff after September. This is not a pre-season, live or farm-level dataset. It does not establish resource allocation outcomes.
+- For the proposed prototype, compare ordinary training, exclusion of rows changed after ingestion, and quality weighting on the same holdout. A hash can detect a later change but cannot prove the original reading was correct. Report errors and retained coverage separately. No evidence of novelty or performance is claimed by this extract.
+
+Citation and license
+Mohapatra, Souryabrata (2023). ICRISAT District-Level Data: Heterogeneous Climate Effect on Crop Yield and Associated Risks to Water Security in India. Mendeley Data, V1. https://doi.org/10.17632/ywp3y5j9vv.1
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Source landing page: https://data.mendeley.com/datasets/ywp3y5j9vv/1
+Associated paper: https://doi.org/10.1080/07900627.2023.2244086
+Source XLS SHA-256: e972b837b29298b8f06cda6fe7ea982d90a7a97a66e9a07fc72df3b66680318d

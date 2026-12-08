@@ -1,0 +1,6 @@
+[
+  {"name":"Establishment","demand_mm":45,"effective_rain_mm":20,"importance":1.0,"max_irrigation_mm":30},
+  {"name":"Vegetative","demand_mm":65,"effective_rain_mm":25,"importance":1.2,"max_irrigation_mm":35},
+  {"name":"Flowering","demand_mm":90,"effective_rain_mm":15,"importance":3.0,"max_irrigation_mm":60},
+  {"name":"Grain filling","demand_mm":55,"effective_rain_mm":20,"importance":1.7,"max_irrigation_mm":30}
+]
